@@ -52,6 +52,19 @@ CSV import columns: `txn_date` (YYYY-MM-DD), `txn_type` (BUY/SELL/SIP), `instrum
 `symbol` (AMFI scheme code or NSE ticker such as `INFY.NS`), `units`, `price`, and optionally
 `amount` (blank = units × price) and `notes`.
 
+## Demo data (made-up trades, real prices)
+`data/sample/demo_transactions.csv` is a **DEMO** portfolio: 79 invented trades from Jan 2024 to Nov 2026
+(two ₹5,000 monthly SIPs, a debt fund, a gold fund and four NSE stocks with two partial sells).
+The trades are made up. Every price is the real NAV or NSE close on that date, and each row's notes say DEMO.
+```powershell
+.venv\Scripts\python -m pipeline.demo
+```
+This creates "DEMO portfolio (made-up trades)", imports the CSV through the same checks as an upload,
+and fetches prices. The CSV can also be uploaded on the Transactions page.
+
+[notebooks/portfolio_analysis.ipynb](notebooks/portfolio_analysis.ipynb) walks through the same analysis
+on the demo portfolio (open it in VS Code or Jupyter after loading the demo).
+
 Database design and ER diagram: [docs/er_diagram.md](docs/er_diagram.md).
 
 ## Metrics

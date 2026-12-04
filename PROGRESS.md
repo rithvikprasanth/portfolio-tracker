@@ -6,8 +6,8 @@
 | 1 | Database design | Done |
 | 2 | Data pipeline | Done |
 | 3 | Analytics layer | Done |
-| 4 | Dashboard | Done (waiting for review) |
-| 5 | Demo data + notebook | Not started |
+| 4 | Dashboard | Done |
+| 5 | Demo data + notebook | Done (waiting for review) |
 | 6 | Ask-your-portfolio (optional) | Not started |
 | 7 | Deploy + README | Not started |
 
@@ -55,4 +55,17 @@
 - 46 tests pass (16 new: write layer, CSV import, and every page loading with AppTest).
 - Checked in the running app on a throwaway MySQL with real prices and a TEST portfolio:
   Update prices, add (and a refused oversell), edit/delete, new portfolio, overview totals checked by hand.
+- Still waiting on you: MySQL Workbench, running `sql/setup_database.sql`, creating `.env`.
+
+## Phase 5 notes (2026-12-04)
+- `data/sample/demo_transactions.csv`: 79 made-up DEMO trades on real prices (4 funds, 4 NSE stocks, Jan 2024 to Nov 2026).
+  Fund codes and tickers were checked against AMFI and Yahoo Finance, not typed from memory.
+- `python -m pipeline.demo` loads it into "DEMO portfolio (made-up trades)" and fetches prices. It refuses to load twice.
+  `--make-csv` rebuilds the CSV from the plan in `pipeline/demo.py`.
+- `notebooks/portfolio_analysis.ipynb`: the same analysis as the dashboard, with charts and written findings.
+- 47 tests pass (1 new: the demo CSV passes the upload checks, is labelled DEMO and never oversells).
+- Checked on a throwaway MySQL: load, second-load refusal, report, notebook run end to end, every dashboard page.
+- Found: Yahoo's "unadjusted" close is still adjusted for splits and bonuses (HDFC Bank shows ₹713.9 in March 2024
+  because of its 2025 1:1 bonus). Fine for the demo, but a real trade typed at the real price on an old date
+  will not line up with the history. Not fixed yet; see risks.
 - Still waiting on you: MySQL Workbench, running `sql/setup_database.sql`, creating `.env`.

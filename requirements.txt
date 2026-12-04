@@ -12,3 +12,6 @@ python-dotenv==1.2.4
 requests==2.34.2
 yfinance==1.8.0
 pytest==9.2.0
+# Running the notebook (VS Code needs ipykernel; nbconvert runs it from the terminal).
+ipykernel==7.4.0
+nbconvert==7.17.2

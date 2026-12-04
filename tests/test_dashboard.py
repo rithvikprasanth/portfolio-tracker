@@ -3,6 +3,7 @@ All instruments and trades are made-up TEST data."""
 import io
 import os
 
+import pandas as pd
 import pytest
 import streamlit as st
 from sqlalchemy import text
@@ -122,3 +123,15 @@ def test_every_page_loads(setup, monkeypatch, page):
     assert not at.error
     if page == "overview":
         assert at.metric[0].value == "₹600"  # 10 units x 60
+
+
+def test_demo_csv_is_valid_and_labelled():
+    """The shipped demo file passes the same checks as an upload, every row says DEMO, and no sell is too big."""
+    from analytics import metrics
+    from pipeline.demo import CSV_FILE
+
+    rows = pd.DataFrame([crud.clean_txn(r) | {"symbol": r["symbol"]}
+                         for r in crud.read_csv(CSV_FILE).to_dict("records")])
+    assert rows["notes"].str.startswith("DEMO").all()
+    for _, txns in rows.sort_values("txn_date", kind="stable").groupby("symbol"):
+        metrics.fifo(txns)  # raises on an oversell
