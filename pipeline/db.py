@@ -3,11 +3,19 @@
 Run  python -m pipeline.db  to check that the .env settings can log in to MySQL.
 """
 import os
+from pathlib import Path
 
 from dotenv import load_dotenv
 from sqlalchemy import URL, create_engine, text
 
 load_dotenv()
+
+QUERY_DIR = Path(__file__).resolve().parent.parent / "sql" / "queries"
+
+
+def read_query(name):
+    """Return the SQL of sql/queries/<name>.sql, ready for text() or pandas.read_sql."""
+    return text((QUERY_DIR / f"{name}.sql").read_text(encoding="utf-8"))
 
 
 def get_engine(database=None):

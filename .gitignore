@@ -7,6 +7,11 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
+# Pipeline output (re-created on every run)
+data/cache/
+data/reports/
+logs/
+
 # Jupyter
 .ipynb_checkpoints/
 

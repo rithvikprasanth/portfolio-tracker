@@ -29,6 +29,7 @@ holdings, returns (absolute and XIRR), asset allocation and performance against 
    .venv\Scripts\python -m pipeline.db
    .venv\Scripts\python -m pipeline.check_sources
    .venv\Scripts\python -m pipeline.init_db
+   .venv\Scripts\python -m pipeline.update
    .venv\Scripts\python -m pytest
    ```
 

@@ -24,3 +24,18 @@
 | 20 | Separate `portfolio_tracker_test` database for pytest | Tests wipe and rebuild their database, so they must never point at real data. |
 | 21 | `init_db` refuses to run when transactions exist unless `--reset` | Rebuilding the schema drops every table, so the guard prevents accidental data loss. |
 | 22 | Views report `holdings_without_price` instead of silently summing | A missing price would otherwise make the portfolio look smaller than it is. |
+| 23 | Retries: urllib3 `Retry` for AMFI/mfapi (1s, 2s, 4s), a small loop for yfinance | Standard library behaviour, no hand-written HTTP retry code. 404s aren't retried because a wrong code won't start working. |
+| 24 | 1-second pause between API calls | Free public APIs, so be polite and avoid being rate-limited or blocked. |
+| 25 | Incremental start = day after newest stored price, unless an older trade needs a backfill | Fetches only what's missing. The backfill rule covers trades added later with an older date. |
+| 26 | Upsert with `INSERT … AS new ON DUPLICATE KEY UPDATE` | Re-running is safe (idempotent), and corrected source values overwrite old ones. The `AS new` form replaces the deprecated `VALUES()`. |
+| 27 | Each series saved in its own DB transaction, and one failure doesn't stop the rest | Partial progress is kept, and the next run carries on from where it stopped. |
+| 28 | Clean in Python before inserting (bad, zero, duplicate rows), report each one | The DB CHECK would reject the whole batch. Cleaning first saves the good rows and records why others were dropped. |
+| 29 | Data-quality checks are SQL files in `sql/queries/` | The dashboard can run the same queries live and show the SQL behind them. |
+| 30 | "Missing date" = a day the Nifty 50 traded but the instrument has no price | Uses the real NSE trading calendar instead of guessing holidays. |
+| 31 | Jump check (>20%) applies to stocks too | For a stock it usually means a split or bonus, which needs the units adjusting. |
+| 32 | Stock search via Yahoo Finance search, filtered to exchange `NSI` | No new data source needed, and it returns the exact ticker yfinance needs, plus sector. |
+| 33 | AMC and category parsed from AMFI's heading lines | No extra API call per fund, and the category is AMFI's official SEBI category. |
+| 34 | AMFI file decoded as UTF-8 explicitly | AMFI sends no charset, so `requests` would guess Latin-1 and garble names. |
+| 35 | AMFI file cached for the day in `data/cache/` | Fund search shouldn't re-download a 2 MB file on every keystroke. |
+| 36 | AMFI's latest NAV tops up mfapi's history | mfapi was found a day behind AMFI (2 Dec vs 3 Dec). |
+| 37 | Unadjusted stock closes from yfinance | Stored prices should match what was actually paid. Splits are caught by the jump check. |
