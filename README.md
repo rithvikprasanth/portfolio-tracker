@@ -30,10 +30,21 @@ holdings, returns (absolute and XIRR), asset allocation and performance against 
    .venv\Scripts\python -m pipeline.check_sources
    .venv\Scripts\python -m pipeline.init_db
    .venv\Scripts\python -m pipeline.update
+   .venv\Scripts\python -m analytics.portfolio
    .venv\Scripts\python -m pytest
    ```
 
 Database design and ER diagram: [docs/er_diagram.md](docs/er_diagram.md).
+
+## Metrics
+| Metric | How |
+|---|---|
+| Realised / unrealised gain | FIFO matching of sells to the oldest buys |
+| XIRR | Annual return from dated cash flows, solved with SciPy |
+| Allocation | SQL group-by with a window function for the % |
+| Value vs Nifty 50 | Same cash put into the Nifty 50 on the same days |
+| Drawdown | Fall from the previous peak, on a time-weighted index |
+| SIP summary | Instalments, average cost, current value, XIRR |
 
 ---
 *Not investment advice. For education only.*

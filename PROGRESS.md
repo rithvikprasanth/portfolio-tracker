@@ -4,8 +4,8 @@
 |---|---|---|
 | 0 | Setup and checks | Done |
 | 1 | Database design | Done |
-| 2 | Data pipeline | Done (waiting for review) |
-| 3 | Analytics layer | Not started |
+| 2 | Data pipeline | Done |
+| 3 | Analytics layer | Done (waiting for review) |
 | 4 | Dashboard | Not started |
 | 5 | Demo data + notebook | Not started |
 | 6 | Ask-your-portfolio (optional) | Not started |
@@ -32,4 +32,15 @@
 - 18 tests pass (10 new). End-to-end run on a throwaway MySQL with one real fund (PPFAS Flexi Cap Direct Growth)
   and one real stock (INFY.NS) in a TEST portfolio. The second run fetched 0 new rows, as expected.
 - Found: mfapi can lag AMFI by a day, so AMFI's latest NAV now tops up mfapi's history.
+- Still waiting on you: MySQL Workbench, running `sql/setup_database.sql`, creating `.env`.
+
+## Phase 3 notes (2026-12-04)
+- `analytics/metrics.py`: pure functions for FIFO, XIRR, holdings, portfolio summary, value vs Nifty 50, drawdown.
+- `analytics/portfolio.py`: loads a portfolio with the SQL in `sql/queries/` and runs every metric.
+  `python -m analytics.portfolio` prints a report.
+- Allocation (window function) and SIP summary are pure SQL: `allocation.sql`, `sip_summary.sql`.
+- 30 tests pass (12 new, each with the expected numbers worked out by hand in a comment).
+- End-to-end run on a throwaway MySQL with real prices (PPFAS Flexi Cap Direct Growth, INFY.NS) and made-up TEST trades.
+- Bug found by that run and fixed with a regression test: on days only one instrument traded,
+  the others dropped out of the daily value, giving a fake -94% drawdown.
 - Still waiting on you: MySQL Workbench, running `sql/setup_database.sql`, creating `.env`.

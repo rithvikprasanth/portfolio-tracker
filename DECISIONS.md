@@ -39,3 +39,14 @@
 | 35 | AMFI file cached for the day in `data/cache/` | Fund search shouldn't re-download a 2 MB file on every keystroke. |
 | 36 | AMFI's latest NAV tops up mfapi's history | mfapi was found a day behind AMFI (2 Dec vs 3 Dec). |
 | 37 | Unadjusted stock closes from yfinance | Stored prices should match what was actually paid. Splits are caught by the jump check. |
+| 38 | FIFO for matching sells to buys | Indian income-tax rules use FIFO for shares and fund units, so realised gains match what a tax statement shows. |
+| 39 | Overselling raises an error in FIFO | Selling units never bought means bad data. Failing loudly beats reporting a wrong gain. |
+| 40 | XIRR solved with SciPy `brentq` (bracketed root search) | Always converges when an answer exists and returns None when none does. Newton's method can jump off and fail on unusual cash flows. |
+| 41 | XIRR upper limit 1,000,000 (100,000,000%) | Annualising a big gain made in a few weeks really does give huge rates. A low limit returned "no answer" for valid data. |
+| 42 | Analytics use floats, the database keeps DECIMAL | NumPy/SciPy need floats. The error (~1e-12) is far below one paisa and the results are only displayed, never stored. |
+| 43 | Metrics are pure functions, SQL loading is separate | Each formula can be tested with hand-worked numbers and no database. |
+| 44 | Allocation and SIP summary in SQL | They are plain group-bys. The window function `SUM(SUM(x)) OVER ()` gives the percentage in one query. |
+| 45 | Benchmark = "same cash into the Nifty 50 on the same days" | Comparing with the index's % change ignores when money went in. Feeding the index the same cash flows is a fair like-for-like test. |
+| 46 | Drawdown on a time-weighted index, not on raw value | New money raises the raw value and hides losses. The daily return excludes that day's cash. |
+| 47 | Missing prices are carried forward from the last known price | Fund NAVs aren't published on holidays and can be a day late. A held instrument with no price at all makes the value unknown, never silently lower. |
+| 48 | SIP XIRR values all SIP units at today's price | Simple and right when SIP units haven't been sold. Marked with a `shortcut:` comment. |
