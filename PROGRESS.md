@@ -5,8 +5,8 @@
 | 0 | Setup and checks | Done |
 | 1 | Database design | Done |
 | 2 | Data pipeline | Done |
-| 3 | Analytics layer | Done (waiting for review) |
-| 4 | Dashboard | Not started |
+| 3 | Analytics layer | Done |
+| 4 | Dashboard | Done (waiting for review) |
 | 5 | Demo data + notebook | Not started |
 | 6 | Ask-your-portfolio (optional) | Not started |
 | 7 | Deploy + README | Not started |
@@ -43,4 +43,16 @@
 - End-to-end run on a throwaway MySQL with real prices (PPFAS Flexi Cap Direct Growth, INFY.NS) and made-up TEST trades.
 - Bug found by that run and fixed with a regression test: on days only one instrument traded,
   the others dropped out of the daily value, giving a fake -94% drawdown.
+- Still waiting on you: MySQL Workbench, running `sql/setup_database.sql`, creating `.env`.
+
+## Phase 4 notes (2026-12-04)
+- `streamlit run streamlit_app.py`: four pages (Overview, Holdings, Transactions, Data quality),
+  sidebar portfolio picker, "Show SQL" expanders and a not-investment-advice footer on every page.
+- `app/crud.py`: every write (new portfolio, add/edit/delete transaction, CSV import). Each change is
+  re-checked with FIFO inside its database transaction and rolled back if a sell would exceed the units held.
+- Funds and stocks are added only by searching AMFI / Yahoo Finance from the Transactions page.
+- Light/dark: Streamlit's built-in theme switch (⋮ menu > Settings). Charts follow it.
+- 46 tests pass (16 new: write layer, CSV import, and every page loading with AppTest).
+- Checked in the running app on a throwaway MySQL with real prices and a TEST portfolio:
+  Update prices, add (and a refused oversell), edit/delete, new portfolio, overview totals checked by hand.
 - Still waiting on you: MySQL Workbench, running `sql/setup_database.sql`, creating `.env`.

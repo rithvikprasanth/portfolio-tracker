@@ -33,6 +33,24 @@ holdings, returns (absolute and XIRR), asset allocation and performance against 
    .venv\Scripts\python -m analytics.portfolio
    .venv\Scripts\python -m pytest
    ```
+6. Start the dashboard (opens in your browser):
+   ```powershell
+   .venv\Scripts\streamlit run streamlit_app.py
+   ```
+
+## Dashboard
+| Page | What it does |
+|---|---|
+| Overview | Value, invested, gains, XIRR, portfolio vs Nifty 50, drawdown, allocation |
+| Holdings | Per-holding FIFO cost, value, gains and XIRR, plus the SIP summary |
+| Transactions | Add / edit / delete trades, import a CSV, find funds (AMFI) and NSE stocks (Yahoo) |
+| Data quality | **Update prices** button and the live data-quality checks |
+
+Every page has a **Show SQL** expander with the query behind it.
+
+CSV import columns: `txn_date` (YYYY-MM-DD), `txn_type` (BUY/SELL/SIP), `instrument_type` (MF/STOCK),
+`symbol` (AMFI scheme code or NSE ticker such as `INFY.NS`), `units`, `price`, and optionally
+`amount` (blank = units × price) and `notes`.
 
 Database design and ER diagram: [docs/er_diagram.md](docs/er_diagram.md).
 

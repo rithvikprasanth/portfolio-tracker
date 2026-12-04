@@ -7,6 +7,7 @@ SELECT
     t.units,
     t.price,
     t.amount,
+    t.notes,
     i.instrument_id,
     i.type,
     i.symbol,

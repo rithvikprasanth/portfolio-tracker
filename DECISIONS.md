@@ -50,3 +50,12 @@
 | 46 | Drawdown on a time-weighted index, not on raw value | New money raises the raw value and hides losses. The daily return excludes that day's cash. |
 | 47 | Missing prices are carried forward from the last known price | Fund NAVs aren't published on holidays and can be a day late. A held instrument with no price at all makes the value unknown, never silently lower. |
 | 48 | SIP XIRR values all SIP units at today's price | Simple and right when SIP units haven't been sold. Marked with a `shortcut:` comment. |
+| 49 | Multipage app with `st.navigation`, pages in `app/app_pages/` | One file per page keeps each short. The entry point owns the shared parts (portfolio picker, footer). |
+| 50 | All writes in `app/crud.py`, with no Streamlit code | The rules for changing data can be tested directly with pytest, separately from the UI. |
+| 51 | FIFO re-check after every write, inside the same DB transaction | One rule covers add, edit, delete and import. Deleting a buy that a later sell needs is refused, and nothing is half-saved. |
+| 52 | CSV import is all-or-nothing, and errors name the CSV row | A half-imported file is hard to fix. The user corrects the row and uploads again. |
+| 53 | Blank amount = units × price | Quick entry, while still letting the user type the real amount with brokerage and stamp duty. |
+| 54 | New instruments only via AMFI / Yahoo search | Prevents made-up symbols that the price pipeline could never fetch. |
+| 55 | Plotly charts (as planned), not Streamlit's ECharts | Plotly was the agreed stack. With `theme="streamlit"` it follows light/dark mode. |
+| 56 | Results cached with `st.cache_data`, cleared after every write or price update | Pages switch instantly, and data is never shown stale after a change. |
+| 57 | Light/dark from Streamlit's built-in theme switch | No custom CSS to maintain. The default themes are already high-contrast. |
